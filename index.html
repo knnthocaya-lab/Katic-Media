@@ -197,6 +197,12 @@ h1{font-size:clamp(34px,5.2vw,64px)}
 #hero .sub{font-size:clamp(17px,1.8vw,21px);margin-top:14px;max-width:600px}
 #hero .cta{margin-top:24px}
 .orb{width:46vmin;height:46vmin;opacity:.5}
+
+/* ---- About: heading beside the text ---- */
+.ab{display:grid;grid-template-columns:minmax(250px,260px) 1fr;gap:clamp(24px,3.4vw,44px);align-items:center}
+.ab h2{font-size:clamp(28px,3vw,38px);line-height:1.08}
+.ab p{font-size:clamp(15px,1.3vw,16.5px);line-height:1.55;color:var(--mu);border-left:3px solid #18cb96;padding-left:clamp(16px,2vw,26px)}
+@media(max-width:900px){.ab{grid-template-columns:1fr;gap:14px}.ab h2 br{display:none}.ab h2{font-size:clamp(30px,6vw,40px)}.ab p{font-size:17px;border-left:0;padding-left:0}}
 </style>
 </head>
 <body>
@@ -222,9 +228,9 @@ h1{font-size:clamp(34px,5.2vw,64px)}
 
 <div class="ticker" data-pg="home"><div id="tk"></div></div>
 
-<section id="about" data-pg="home"><div class="w c">
-  <h2>What makes us unique.</h2>
-  <p class="sub">Katic is a dedicated digital branding firm focused on empowering businesses to achieve their full potential. We craft bespoke digital strategies that align with your business goals, giving you the insight and guidance to navigate challenges and seize opportunities in a competitive market.</p>
+<section id="about" data-pg="home"><div class="w ab">
+  <h2>What makes<br>us unique.</h2>
+  <p>Katic is a dedicated digital branding firm focused on empowering businesses to achieve their full potential. We craft bespoke digital strategies that align with your business goals, giving you the insight and guidance to navigate challenges and seize opportunities in a competitive market.</p>
 </div></section>
 
 <section id="explore" data-pg="home" style="padding:20px max(22px,6vw) 70px"><div class="w"><div class="exp">
