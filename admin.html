@@ -24,6 +24,7 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 60px}.c{background:var(--ca
 <section id="orders"></section><section id="leads" hidden></section>
 <section id="briefs" hidden>
  <div class="c"><b>Share the brief with a client</b><p class="m" style="margin:4px 0 10px">Anyone with the link can fill it in from any phone or computer. Their answers land in the list below.</p>
+ <div class="r" style="justify-content:flex-start;margin-bottom:10px"><input id="bsite" placeholder="Your website address, e.g. https://katicmedia.com" style="flex:1;min-width:260px"></div>
  <div class="r" style="justify-content:flex-start"><select id="bs"></select><input id="bn" placeholder="Business name (optional)"><input id="bw" placeholder="Contact name (optional)"><input id="bp" placeholder="Phone (optional)"></div>
  <p class="m" id="bk" style="margin:10px 0 6px;word-break:break-all"></p>
  <div class="r" style="justify-content:flex-start"><button id="bcopy">Copy link</button><button class="g" id="bwa">Send on WhatsApp</button><button class="g" id="bem">Send by email</button><button class="g" id="bop">Open the form</button></div>
@@ -134,19 +135,25 @@ $('#ra').onclick=async()=>{const cat=$('#rc').value.trim(),name=$('#rn').value.t
 /* ===== Client briefs ===== */
 const BST={new:'New',reviewing:'Reviewing',proposal_sent:'Proposal sent',won:'Won',closed:'Closed'};
 const SVL=[['Any service (general link)',''],['Branding & identity','branding'],['Digital marketing','digital'],['Website design','websites'],['Content management','content'],['Campaigns','campaigns'],['Advisory & training','advisory']];
-const bURL=s=>new URL('brief.html'+(s?'?s='+s:''),location.href).href;
+let SITE='';try{SITE=localStorage.getItem('km_site')||''}catch(e){}
+if(!SITE&&/^https?:/i.test(location.href))SITE=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+$('#bsite').value=SITE;
+const siteBase=()=>{let s=($('#bsite').value||'').trim();if(!s)return '';if(!/^https?:\/\//i.test(s))s='https://'+s;return s.replace(/\/[^/]*\.html.*$/i,'').replace(/\/+$/,'')+'/'};
+const bURL=s=>siteBase()+'brief.html'+(s?'?s='+s:'');
 let BRS=[];
 SVL.forEach(([n,s])=>$('#bs').insertAdjacentHTML('beforeend',`<option value="${s}">${esc(n)}</option>`));
-function bLink(){const q=new URLSearchParams();if($('#bs').value)q.set('s',$('#bs').value);[['biz','#bn'],['who','#bw'],['phone','#bp']].forEach(([k,id])=>{const v=$(id).value.trim();if(v)q.set(k,v)});const u=new URL('brief.html',location.href);u.search=q.toString();return u.href}
+function bLink(){const q=new URLSearchParams();if($('#bs').value)q.set('s',$('#bs').value);[['biz','#bn'],['who','#bw'],['phone','#bp']].forEach(([k,id])=>{const v=$(id).value.trim();if(v)q.set(k,v)});const qs=q.toString();return siteBase()+'brief.html'+(qs?'?'+qs:'')}
 const bMsg=u=>'Hello'+($('#bw').value.trim()?' '+$('#bw').value.trim():'')+', please fill in this short project brief so Katic Media can prepare the right proposal for you: '+u;
-const showLink=()=>$('#bk').textContent=bLink();
+function drawQuick(){$('#bshare').innerHTML=SVL.map(([n,s])=>`<div class="r" style="margin:6px 0"><span>${esc(n)}<br><small>${esc(bURL(s))}</small></span><span><button class="g" data-copy="${esc(bURL(s))}">Copy</button><button class="g" data-wa="${esc(bURL(s))}">WhatsApp</button></span></div>`).join('')}
+const showLink=()=>{$('#bk').textContent=siteBase()?bLink():'Type your website address above first, so the link works when you send it.'};
+$('#bsite').addEventListener('input',()=>{try{localStorage.setItem('km_site',$('#bsite').value.trim())}catch(e){}showLink();drawQuick()});
 ['#bs','#bn','#bw','#bp'].forEach(id=>$(id).addEventListener('input',showLink));showLink();
 const cp=async(u,btn)=>{const o=btn.textContent;try{await navigator.clipboard.writeText(u);btn.textContent='Copied'}catch(x){prompt('Copy this link',u)}setTimeout(()=>btn.textContent=o,1500)};
 $('#bcopy').onclick=e=>cp(bLink(),e.target);
 $('#bwa').onclick=()=>{const u=bLink();let d=$('#bp').value.replace(/\D/g,'');if(d.startsWith('0'))d='256'+d.slice(1);window.open('https://wa.me/'+d+'?text='+encodeURIComponent(bMsg(u)),'_blank')};
 $('#bem').onclick=()=>{const u=bLink();location.href='mailto:?subject='+encodeURIComponent('Your project brief for Katic Media')+'&body='+encodeURIComponent(bMsg(u))};
 $('#bop').onclick=()=>window.open(bLink(),'_blank');
-$('#bshare').innerHTML=SVL.map(([n,s])=>`<div class="r" style="margin:6px 0"><span>${esc(n)}<br><small>${esc(bURL(s))}</small></span><span><button class="g" data-copy="${esc(bURL(s))}">Copy</button><button class="g" data-wa="${esc(bURL(s))}">WhatsApp</button></span></div>`).join('');
+drawQuick();
 $('#bshare').onclick=async e=>{const u=e.target.dataset.copy,w=e.target.dataset.wa;if(u)cp(u,e.target);if(w)window.open('https://wa.me/?text='+encodeURIComponent('Hello, please fill in this short project brief so Katic Media can prepare the right proposal for you: '+w),'_blank')};
 async function newCount(){if(!sb)return;const{count}=await sb.from('briefs').select('id',{count:'exact',head:true}).eq('status','new');const b=document.querySelector('nav button[data-t=briefs]');b.textContent=count?'Briefs ('+count+' new)':'Briefs'}
 setInterval(()=>{newCount();if(!$('#briefs').hidden)loadBriefs()},60000);
