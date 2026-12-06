@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml;base64,">
-<title>Katic Media — Marketing, advertising and consultancy in Gulu</title>
+<title>Katic Media | Marketing, advertising and branding agency in Gulu, Uganda</title>
+<meta name="description" content="Katic Media is a marketing, advertising and branding agency in Gulu, Uganda. Branding, digital marketing, websites, content, campaigns and business advisory. Get a free social media and website audit.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katic Media"><meta property="og:locale" content="en_UG">
+<meta property="og:title" content="Katic Media | Marketing, advertising and branding agency in Gulu, Uganda">
+<meta property="og:description" content="Brands that get noticed. Branding, digital marketing, websites, content and campaigns, all under one roof. Free social media and website audit.">
+<!-- After you know your website address, change the line below to the full link, e.g. https://yourwebsite.com/og-image.png -->
+<meta property="og:image" content="og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Katic Media","description":"Marketing, advertising and branding agency in Gulu, Uganda offering branding, digital marketing, website design, content management, campaigns and business advisory and training.","telephone":["+256776570086","+256742433680"],"email":"katicconsult@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Queens Avenue, next to KSP Hotel and Maharajah Showroom","postOfficeBoxNumber":"419","addressLocality":"Gulu City","addressCountry":"UG"},"areaServed":["Gulu","Northern Uganda","Uganda"],"serviceType":["Branding and identity","Digital marketing","Website design","Content management","Marketing campaigns","Business advisory and training"]}</script>
 <meta name="theme-color" content="#ffffff" id="tc">
 <script>try{var t=localStorage.getItem("km_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
@@ -203,9 +210,35 @@ h1{font-size:clamp(34px,5.2vw,64px)}
 .ab h2{font-size:clamp(28px,3vw,38px);line-height:1.08}
 .ab p{font-size:clamp(15px,1.3vw,16.5px);line-height:1.55;color:var(--mu);border-left:3px solid #18cb96;padding-left:clamp(16px,2vw,26px)}
 @media(max-width:900px){.ab{grid-template-columns:1fr;gap:14px}.ab h2 br{display:none}.ab h2{font-size:clamp(30px,6vw,40px)}.ab p{font-size:17px;border-left:0;padding-left:0}}
+
+/* ---- light motion: transform and opacity only, so it stays fast ---- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}.rv.in{opacity:1;transform:none}
+@keyframes shine{to{background-position:200% 0}}
+.words{background:linear-gradient(90deg,#ff2d55,#ff9f0a,#bf5af2,#ff9f0a,#ff2d55) 0 0/200% 100% repeat-x;-webkit-background-clip:text;background-clip:text;animation:shine 9s linear infinite}
+#hero h1,#hero .sub,#hero .cta{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}#hero .sub{animation-delay:.12s}#hero .cta{animation-delay:.24s}
+.rate,.item{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}.rate:nth-child(2),.item:nth-child(2){animation-delay:70ms}.rate:nth-child(3),.item:nth-child(3){animation-delay:140ms}.rate:nth-child(n+4),.item:nth-child(n+4){animation-delay:200ms}
+.rate{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.rate:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.btn{transition:transform .2s,box-shadow .2s,opacity .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,113,227,.28)}.btn.g:hover{box-shadow:none;transform:none}
+.more{display:inline-block;transition:transform .25s}.tile:hover .more{transform:translateX(5px)}
+nav .l a{position:relative}nav .l a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:#18cb96;transform:scaleX(0);transform-origin:left;transition:transform .25s}nav .l a:hover::after,nav .l a.on::after{transform:scaleX(1)}
+.f input:focus,.f textarea:focus{box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.fab:hover svg{animation:wig .6s ease}@keyframes wig{25%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}100%{transform:none}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#18cb96,#0a84ff);transform:scaleX(0);transform-origin:left;z-index:61;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ---- offers and how we work ---- */
+.off{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.of{position:relative;background:var(--bg2);border-radius:26px;padding:28px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.of:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.bd2{align-self:flex-start;background:#18cb96;color:#08241c;font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.of h3{font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}.of ul{list-style:none;color:var(--mu);font-size:15px;margin-bottom:18px;flex:1}.of li{padding:5px 0 5px 22px;position:relative}.of li::before{content:"✓";position:absolute;left:0;color:#18cb96;font-weight:700}
+.of .more{margin-top:auto;color:var(--ac);font-size:14px}.of:hover .more{transform:translateX(5px)}
+.how{margin-top:72px}.hs{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;counter-reset:s}.hs li{background:var(--card);border-radius:24px;padding:26px 24px}
+.hs li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#18cb96;color:#08241c;font-weight:700;margin-bottom:16px}.hs h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}.hs p{color:var(--mu);font-size:15px}
+@media(max-width:900px){.off{grid-template-columns:1fr}.hs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hs{grid-template-columns:1fr}.how{margin-top:48px}}
 </style>
 </head>
 <body>
+<div id="prog"></div>
 <nav>
   <a href="#hero" class="brand" aria-label="Katic Media home"><img id="lg" alt="" height="28"><b>Katic Media</b></a>
   <div class="l"><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#rates">Rates</a><a href="#shop">Shop</a><a href="brief.html">What can we do for you?</a><a href="#contact">Contact</a></div>
@@ -227,6 +260,14 @@ h1{font-size:clamp(34px,5.2vw,64px)}
 </section>
 
 <div class="ticker" data-pg="home"><div id="tk"></div></div>
+
+<section id="offers" data-pg="home" style="padding-bottom:0"><div class="w">
+  <div class="c"><h2>Start with something free.</h2><p class="sub">No pressure. Just clear, useful next steps for your business.</p></div>
+  <div class="off">
+   <a class="of" href="brief.html?audit=1"><span class="bd2">Free</span><h3>Social media and website audit</h3><ul><li>We review your pages and your website</li><li>You get a clear list of what to fix</li><li>No cost and no obligation</li></ul><span class="more">Get my free audit ›</span></a>
+   <a class="of" href="brief.html"><span class="bd2" data-prop>3 working days</span><h3>Your proposal in <span data-prop>3 working days</span></h3><ul><li>Tell us what you need in a short brief</li><li>A proposal that fits your budget</li><li>Plans from starter to scale</li></ul><span class="more">Request a proposal ›</span></a>
+   <a class="of" href="#rates"><span class="bd2">Upfront</span><h3>Clear pricing</h3><ul><li>Rate cards for every service</li><li>See exactly what is included</li><li>Final quote tailored to you</li></ul><span class="more">See our rates ›</span></a>
+  </div></div></section>
 
 <section id="about" data-pg="home"><div class="w ab">
   <h2>What makes<br>us unique.</h2>
@@ -269,6 +310,11 @@ h1{font-size:clamp(34px,5.2vw,64px)}
     <button class="tile" data-s="Website design" aria-label="Website design: learn more"><span class="ic">▢</span><div><h3>Website design</h3><p>Fast, beautiful sites that convert.</p><span class="more">Learn more ›</span></div></button>
     <button class="tile t2" data-s="Advisory & training" aria-label="Advisory & training: learn more"><span class="ic">◇</span><div><h3>Advisory & training</h3><p>Business advisory for founders and hands-on training that upskills your whole team.</p><span class="more">Learn more ›</span></div></button>
   </div>
+<div class="how"><div class="c"><h2 style="font-size:clamp(26px,3.4vw,40px)">How we work</h2><p class="sub">From first chat to results, in four simple steps.</p></div>
+   <ol class="hs"><li><h3>Discover</h3><p>We learn about your business, your customers and your goals, usually from a short brief or a quick chat.</p></li>
+   <li><h3>Plan</h3><p>We shape the strategy and creative direction, and send you one clear proposal within <span data-prop>3 working days</span>.</p></li>
+   <li><h3>Create and launch</h3><p>We design, build and publish, checking in with you at every important step.</p></li>
+   <li><h3>Measure and grow</h3><p>We track the results, report back and keep improving what works.</p></li></ol></div>
 </div></section>
 
 <section id="rates" data-pg="rates" class="pgs"><div class="w">
@@ -556,14 +602,25 @@ $('#services').addEventListener('click',e=>{const t=e.target.closest('.tile');if
 $('#mb').addEventListener('click',e=>{const g=e.target.dataset.go,w=e.target.closest('[data-svc]');if(!g||!w)return;const d=SVD[w.dataset.svc];closeM();if(g=='work'){wf=d.pf;drawWork()}if(g=='rates'){rt=d.rt;drawRates()}setTimeout(()=>{location.hash=='#'+g?route():location.hash='#'+g},60)});
 
 /* Pages: Our work, Services, Rates, Shop and open as their own pages; About, brands and Contact live on the home page */
+const T0=document.title;
 const PG={work:'Our work',services:'Services',rates:'Rates',shop:'Shop'};
 function route(){const h=location.hash.slice(1);if(h=='assess'){location.replace('brief.html');return}const pg=PG[h]?h:'home';
  document.querySelectorAll('[data-pg]').forEach(el=>el.hidden=el.dataset.pg!=pg);
  document.querySelectorAll('nav .l a,.mm a').forEach(a=>a.classList.toggle('on',!!PG[h]&&a.getAttribute('href')=='#'+h));
- document.title=(PG[h]?PG[h]+' · ':'')+'Katic Media';menu(0);
+ document.title=PG[h]?PG[h]+' · Katic Media | Gulu, Uganda':T0;menu(0);
  const el=pg=='home'&&h&&h!='hero'?document.getElementById(h):null;
  if(el)requestAnimationFrame(()=>el.scrollIntoView());else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);route();
+
+const PROPOSAL='3 working days';document.querySelectorAll('[data-prop]').forEach(e=>e.textContent=PROPOSAL);
+/* ---- light motion: reveal on scroll and a thin reading-progress line ---- */
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const sel='section[data-pg] h2,#about p,.of,.hs li,.exp .tile,#services .tile,.stats3>div,.cl .sub,.cl .f,.cr .rate,.mqw,.bf';
+ const io=new IntersectionObserver(en=>en.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--d')},1000)}),{threshold:.05,rootMargin:'0px 0px -2% 0px'});
+ document.querySelectorAll(sel).forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(i,6)*70+'ms');el.classList.add('rv');io.observe(el)});
+ const bar=document.getElementById('prog');let t=0;
+ addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'})},{passive:true});
+})();
 </script>
 </body>
 </html>
